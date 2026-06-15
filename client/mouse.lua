@@ -1,0 +1,43 @@
+-- Mouse Spam Check (FIX: reset periódico de infrações)
+local infractions = Config.SpamClick.infractions
+local maxspaminfractions = Config.SpamClick.maxspaminfractions
+local spamsensitivity = Config.SpamClick.spamsensitivity
+local kicked = false
+local keylist = {0x9D2AEA88, 0x1C559F2E, 0xE474F150, 0x27568539}
+local lastclick = nil
+
+function startMouseSpamCheck()
+    -- Reset periódico de infrações
+    Citizen.CreateThread(function()
+        while true do
+            Citizen.Wait(Config.SpamClick.resetInterval or 60000)
+            if infractions > 0 then
+                infractions = math.max(0, infractions - 1)
+            end
+        end
+    end)
+
+    Citizen.CreateThread(function()
+        while true do
+            Wait(Config.SpamClick.checkInterval or 50)
+            if infractions > maxspaminfractions and not kicked then
+                TriggerServerEvent("ac:kick", Config.SpamClick.lang.kickreason)
+                kicked = true
+            end
+
+            for i, v in ipairs(keylist) do
+                if IsControlJustPressed(1, v) then
+                    local currenttime = GetNetworkTime()
+                    if lastclick then
+                        local diff = GetTimeDifference(currenttime, lastclick)
+                        if (diff * -1) < spamsensitivity then
+                            infractions = infractions + 1
+                            VORPcore.NotifyCenter(Config.SpamClick.lang.warning, 4000)
+                        end
+                    end
+                    lastclick = currenttime
+                end
+            end
+        end
+    end)
+end

@@ -1,0 +1,45 @@
+:root {
+    /* Colors - Dark theme with red/orange security accent */
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-tertiary: #1a1a2e;
+    --bg-card: rgba(22, 22, 35, 0.85);
+    --bg-card-hover: rgba(30, 30, 48, 0.95);
+    --bg-sidebar: rgba(14, 14, 22, 0.95);
+    
+    --accent: #e74c3c;
+    --accent-hover: #c0392b;
+    --accent-glow: rgba(231, 76, 60, 0.3);
+    --accent-orange: #e67e22;
+    --accent-yellow: #f1c40f;
+    --accent-green: #2ecc71;
+    --accent-blue: #3498db;
+    
+    --text-primary: #f0f0f5;
+    --text-secondary: #8888a0;
+    --text-muted: #555570;
+    
+    --border: rgba(255, 255, 255, 0.06);
+    --border-active: rgba(231, 76, 60, 0.4);
+    
+    /* Severity colors */
+    --severity-low: #2ecc71;
+    --severity-medium: #f39c12;
+    --severity-high: #e74c3c;
+    --severity-critical: #9b59b6;
+    
+    /* Spacing */
+    --sidebar-width: 220px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    
+    /* Typography */
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.3);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.4);
+    --shadow-glow: 0 0 20px var(--accent-glow);
+}
