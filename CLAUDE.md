@@ -56,7 +56,7 @@ Both ultimately hit the Discord bot API through Bridge. Don't bypass `Permission
 
 `/acpanel` → `server/panel-api.lua` checks perms, sends `ac:openPanel` → `client/panel.lua` does `SetNuiFocus` + `SendNUIMessage`. Panel UI sends NUI callbacks → client re-emits `ac:panel:get*` server events → server replies with `ac:panel:receive*`. The request/reply event-pair naming (`getX`/`receiveX`) is the convention; follow it for new panel features.
 
-NUI assets: `fxmanifest.lua` loads `html/index.html` + `html/css/*.css` + `html/js/*.js`. The modern panel lives in `html/js/` (`app.js`, `api.js`, `dashboard.js`, `players.js`, `penalties.js`, `bans.js`) and `html/css/`. The root-level `html/script.js` and `html/style.css` are **not** in the manifest — treat them as legacy/unused unless you add them.
+NUI assets: `fxmanifest.lua` loads `html/index.html` + `html/css/*.css` + `html/js/*.js`. The panel lives in `html/js/` (`app.js`, `api.js`, `dashboard.js`, `players.js`, `penalties.js`, `bans.js`) and `html/css/`. Dynamic table action buttons (kick/ban/unban/remove-whitelist) use `data-action` + a single delegated click listener in `app.js` (never inline `onclick` with player data — names are escaped via `escapeHtml`, which escapes quotes too).
 
 When touching NUI, the `redm-nui-skill` skill is available and should be used (it enforces a RedM-specific NUI checklist: mouse-focus on restart, callback leaks, Modal vs HUD).
 
