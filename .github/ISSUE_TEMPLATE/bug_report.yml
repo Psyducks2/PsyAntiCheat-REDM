@@ -1,0 +1,19 @@
+name: "🐛 Bug"
+description: Erro, crash ou comportamento incorreto
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: Descrição do bug }
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes: { label: Passos para reproduzir }
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes: { label: Logs do console (txAdmin/server), render: shell }
+  - type: input
+    id: version
+    attributes: { label: Versão }
+    validations: { required: true }

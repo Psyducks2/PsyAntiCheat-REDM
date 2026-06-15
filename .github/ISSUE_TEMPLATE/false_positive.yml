@@ -1,0 +1,33 @@
+name: "🚨 Falso Positivo"
+description: Um jogador legítimo foi flagrado/punido indevidamente
+labels: ["false-positive"]
+body:
+  - type: input
+    id: detector
+    attributes:
+      label: Detector / violation_type
+      placeholder: "ex.: teleport, noclip, spam_click"
+    validations: { required: true }
+  - type: textarea
+    id: context
+    attributes:
+      label: O que o jogador estava fazendo
+      description: Ação legítima que disparou a detecção.
+    validations: { required: true }
+  - type: textarea
+    id: config
+    attributes:
+      label: Config relevante
+      description: Cole o bloco Config.<Detector> e thresholds usados.
+      render: lua
+  - type: input
+    id: version
+    attributes:
+      label: Versão do anticheat
+      placeholder: "2.1.0"
+    validations: { required: true }
+  - type: textarea
+    id: resources
+    attributes:
+      label: Recursos relevantes
+      description: VORP e outros scripts que podem interagir.
