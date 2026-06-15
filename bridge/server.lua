@@ -20,8 +20,9 @@ end)
 local discordCache = {}
 
 function Bridge.GetCharacter(source)
-    local user = Core.getUser(source)
-    if not user then return nil end
+    if not Core then return nil end
+    local ok, user = pcall(function() return Core.getUser(source) end)
+    if not ok or not user then return nil end
     if type(user.getUsedCharacter) == 'function' then
         return user.getUsedCharacter()
     end
@@ -65,7 +66,9 @@ end
 
 function Bridge.GetDiscordPermissionMap(source)
     if not Config.Discord.active then return {} end
-    if Config.Discord.guildId == 'SEU_GUILD_ID' or Config.Discord.botToken == 'SEU_BOT_TOKEN' then return {} end
+    local gid, tok = Config.Discord.guildId, Config.Discord.botToken
+    local function bad(v) return not v or v == '' or tostring(v):find('^SEU_') ~= nil end
+    if bad(gid) or bad(tok) then return {} end
 
     local userDiscordId = Utils.GetDiscordID(source)
     if not userDiscordId then return {} end
