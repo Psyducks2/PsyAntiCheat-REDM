@@ -1,0 +1,19 @@
+# Segredos locais — nunca versionar
+config.local.lua
+*.secret.lua
+.env
+
+# Logs e dumps
+*.log
+logs/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Backups gerados por skills/ferramentas
+*.original.md
+*.bak

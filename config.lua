@@ -5,34 +5,32 @@ Config = {}
 -- ╚══════════════════════════════════════════════════╝
 
 Config.Discord = {
-    active = true,
-    guildId = '1391817591785263104',
-    botToken = 'MTQ2Njg2MzkxMjM0MjI1Nzg3OA.GbfufD.SeWIgS89ssF9HcaWfCJntHRKSAUCBn6TCrkxd0',
+    active = false, -- defina true após preencher guildId e botToken
+
+    -- ⚠️ NUNCA commite valores reais. Preencha localmente.
+    guildId  = 'SEU_GUILD_ID',
+    botToken = 'SEU_BOT_TOKEN',
     cacheTtlSeconds = 300,
 
     webhookAvatar = "https://cdn2.iconfinder.com/data/icons/frosted-glass/256/Danger.png",
     webhookName = "ImperiumAnticheat",
 
-    -- roleId -> lista de permissões
+    -- roleId -> lista de permissões do painel admin
     roles = {
-        ['1391820922297516175'] = {
-            'admin_panel',
-            'view_penalties',
-            'manage_bans',
-            'manage_whitelist',
-            'clear_penalties',
-            'screenshot_player'
-        }
+        -- ['ROLE_ID_DO_STAFF'] = {
+        --     'admin_panel', 'view_penalties', 'manage_bans',
+        --     'manage_whitelist', 'clear_penalties', 'screenshot_player'
+        -- },
     },
 
-    -- Webhooks por tipo de evento
+    -- Webhooks por tipo de evento (deixe '' para desativar)
     webhooks = {
-        penalties   = '',
-        kicks       = '',
-        bans        = '',
-        alerts      = '',
+        penalties     = '',
+        kicks         = '',
+        bans          = '',
+        alerts        = '',
         admin_actions = '',
-        suspicious  = ''
+        suspicious    = ''
     },
 
     lang = {
@@ -70,7 +68,7 @@ Config.Anticheat = {
     whitelistAdmins = true,
     -- Roles do Discord que NÃO recebem penalidades do AC (adicional)
     whitelistRoles = {
-        '1500543203370209322' -- Role ID para whitelist total
+        -- 'ROLE_ID_WHITELIST_TOTAL' -- preencha com o ID do cargo isento
     }
 }
 

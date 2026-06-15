@@ -15,10 +15,9 @@ DELETE FROM `anticheat_penalties` WHERE
 
 DELETE FROM `anticheat_penalties` WHERE
     identifier IN (
-        'steam:11000014183d166',  -- Indio
-        'steam:11000013ebf01e7',  -- Tiazinha
-        'steam:11000010bcc2231',  -- maededeus
-        'steam:11000015a7aacd1'   -- MISTICAmc_
+        -- substitua pelos identifiers (steam:...) dos jogadores afetados
+        'steam:IDENTIFIER_1',
+        'steam:IDENTIFIER_2'
     );
 
 -- OPÇÃO 3: Remover apenas registros específicos de "Menu de Cheat detectado"
