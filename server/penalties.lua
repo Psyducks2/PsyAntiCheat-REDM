@@ -7,6 +7,11 @@
 
 Penalties = {}
 
+-- Retorna true se estamos em modo observação (não punir, apenas registrar)
+local function isObservation()
+    return Config.General and Config.General.observationMode == true
+end
+
 local function createTable()
     exports.oxmysql:execute([[
         CREATE TABLE IF NOT EXISTS `anticheat_penalties` (
@@ -155,6 +160,21 @@ function Penalties.kick(src, reason, violationType, severity)
         })
     end
 
+    if isObservation() then
+        Utils.Log("[OBSERVAÇÃO] kick suprimido para " ..
+            (GetPlayerName(src) or "?") .. " — motivo: " .. tostring(reason), "warn")
+        if Webhook then
+            Webhook.Send('suspicious', {
+                modo = "OBSERVAÇÃO (não punido)",
+                player_name = GetPlayerName(src) or "Desconhecido",
+                identifier = Utils.GetSteamID(src) or "N/A",
+                reason = reason,
+                violation_type = violationType or "unknown"
+            })
+        end
+        return
+    end
+
     local kickMsg = (Config.Discord.lang.kick or "Expulso por: ") .. reason
     DropPlayer(src, kickMsg)
 end
@@ -178,6 +198,13 @@ function Penalties.freeze(src, reason, violationType, duration)
     end
 
     registerPenalty(src, reason, violationType, "medium", "freeze")
+
+    if isObservation() then
+        Utils.Log("[OBSERVAÇÃO] freeze suprimido para " ..
+            (GetPlayerName(src) or "?") .. " — motivo: " .. tostring(reason), "warn")
+        return
+    end
+
     TriggerClientEvent('ac:freezePlayer', src, duration or 30)
     Utils.Log("Freeze: " .. (GetPlayerName(src) or "?") .. " por " .. (duration or 30) .. "s - " .. reason, "warn")
 end
@@ -191,6 +218,11 @@ function Penalties.punish(src, reason, violationType)
     end
 
     getPenaltyCount(src, function(count)
+        if isObservation() then
+            Penalties.warn(src, reason, violationType) -- warn nunca pune, só registra
+            return
+        end
+
         local action, duration = determineAction(count + 1) -- +1 pois vamos registrar agora
 
         if action == "warn" then

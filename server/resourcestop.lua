@@ -53,6 +53,11 @@ if Config.KickOnResourceStop.active then
             return
         end
 
+        -- Recurso de framework confiável (VORP/ox/auto-detectado) — não punir
+        if Compat and Compat.IsTrusted(resourceName) then
+            return
+        end
+
         -- Se chegou aqui: resource parou no client MAS o server
         -- NÃO registrou esse stop → possível injeção/cheat
         local reason = (Config.KickOnResourceStop.lang.kickreason or "Parada de Resource Detectada")
