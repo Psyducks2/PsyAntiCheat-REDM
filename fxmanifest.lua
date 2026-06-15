@@ -46,6 +46,8 @@ client_scripts {
 
 server_scripts {
     'bridge/server.lua',
+    'server/bootcheck.lua',
+    'server/compat.lua',
     'server/webhooks.lua',
     'server/discord.lua',
     'server/penalties.lua',

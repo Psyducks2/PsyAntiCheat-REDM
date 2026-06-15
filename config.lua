@@ -1,6 +1,28 @@
 Config = {}
 
 -- ╔══════════════════════════════════════════════════╗
+-- ║                  GERAL / NÚCLEO                   ║
+-- ╚══════════════════════════════════════════════════╝
+
+Config.General = {
+    -- Idioma das mensagens internas de log: 'pt-BR' | 'en'
+    locale = 'pt-BR',
+
+    -- 🛡️ MODO OBSERVAÇÃO (log-only)
+    -- Quando true, NENHUM detector pune (kick/ban/freeze). Apenas registra
+    -- penalidades e dispara webhooks marcados como [OBSERVAÇÃO]. Use isto nos
+    -- primeiros dias para calibrar thresholds sem afetar jogadores legítimos.
+    observationMode = true,
+
+    -- Logs verbosos de debug no console
+    debug = false,
+
+    -- Checagem de atualização contra o GitHub no boot (opt-in)
+    checkForUpdates = true,
+    repository = 'SEU_USUARIO/imperium_anticheat'
+}
+
+-- ╔══════════════════════════════════════════════════╗
 -- ║               DISCORD / BOT API                  ║
 -- ╚══════════════════════════════════════════════════╝
 
@@ -383,6 +405,31 @@ Config.ExplosionSpam = {
     lang = {
         kickreason = "Spam de explosões detectado"
     }
+}
+
+-- ╔══════════════════════════════════════════════════╗
+-- ║       COMPATIBILIDADE / ANTI-FALSO-POSITIVO      ║
+-- ╚══════════════════════════════════════════════════╝
+
+Config.Compat = {
+    -- Auto-detecta recursos iniciados no servidor e os isenta de detectores
+    -- propensos a falso positivo (resource-stop, fx-spam, etc.).
+    autoDetect = true,
+
+    -- Recursos VORP/base sempre considerados legítimos (semente da auto-detecção).
+    -- A auto-detecção ADICIONA a esta lista; ela não substitui.
+    knownResources = {
+        'vorp_core', 'vorp_inventory', 'vorp_character', 'vorp_menu',
+        'vorp_metabolism', 'vorp_hud', 'vorp_doglife', 'vorp_lib',
+        'oxmysql', 'oxmysqlmodule', 'chat', 'mapmanager', 'sessionmanager',
+        'spawnmanager', 'hardcap', 'rconlog', 'webpack'
+    },
+
+    -- Prefixos de recurso tratados como base de framework (whitelist por prefixo).
+    knownPrefixes = { 'vorp_', 'ox_', 'redem' },
+
+    -- Eventos ptFx legítimos comuns (alimenta Config.FX.fxWhitelist em runtime).
+    knownFxEvents = {}
 }
 
 -- ╔══════════════════════════════════════════════════╗
