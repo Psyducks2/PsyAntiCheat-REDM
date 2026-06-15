@@ -4,6 +4,8 @@ rdr3_warning 'I acknowledge that this is a prerelease build of RedM, and I am aw
 game 'rdr3'
 lua54 'yes'
 author 'Imperium'
+description 'Anticheat plug-and-play para servidores RedM baseados em VORP'
+repository 'https://github.com/SEU_USUARIO/imperium_anticheat'
 dependencies {
     'vorp_core',
     'oxmysql'
@@ -69,4 +71,4 @@ server_scripts {
     'server/explosions.lua'
 }
 
-version '2.0.0'
+version '2.1.0'

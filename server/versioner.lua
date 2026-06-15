@@ -1,86 +1,53 @@
+-- ╔══════════════════════════════════════════════════╗
+-- ║   ImperiumAnticheat — Update Checker (opt-in)     ║
+-- ╚══════════════════════════════════════════════════╝
+-- Compara a versão local com a última release no GitHub.
+-- Opt-in via Config.General.checkForUpdates.
+
 Versioner = {}
 
--- Versioner.checkRelease = function (resourcename, repo)
---     repo = repo:gsub("https://github.com/", "")
+-- Compara "X.Y.Z" → -1 (a<b), 0 (igual), 1 (a>b)
+local function cmpVersion(a, b)
+    local function parts(v)
+        local t = {}
+        for n in tostring(v):gmatch('%d+') do t[#t + 1] = tonumber(n) end
+        return t
+    end
+    local pa, pb = parts(a), parts(b)
+    for i = 1, math.max(#pa, #pb) do
+        local x, y = pa[i] or 0, pb[i] or 0
+        if x ~= y then return x < y and -1 or 1 end
+    end
+    return 0
+end
 
---     local current = {
---         version = GetResourceMetadata(resourcename, 'version')
---     }
---     PerformHttpRequest('https://api.github.com/repos/'..repo..'/releases/latest', function(err, text, headers)
---         local response = json.decode(text)
---         local latest = {
---             url = response.html_url,
---             body = response.body,
---             version = response.tag_name
---         }
---         local uptodate = false
---         local overdate = false
+function Versioner.Check()
+    if not (Config.General and Config.General.checkForUpdates) then return end
+    local repo = Config.General.repository
+    if not repo or repo:find('^SEU_') then return end
 
---         if current.version > latest.version then
---             overdate = true
---         elseif current.version < latest.version then
---             uptodate = false
---         else
---             uptodate = true
---         end
+    local resName = GetCurrentResourceName()
+    local current = GetResourceMetadata(resName, 'version', 0) or '0.0.0'
+    local url = ('https://api.github.com/repos/%s/releases/latest'):format(repo)
 
---         if uptodate then
---             print('^2✅Up to Date! (Current Version '..current.version..')^0')
---         elseif overdate then
---             print('^3⚠️Unsupported! (Version '..current.version..')^0')
---             print('^4Current Version ^2('..latest.version..') ^3<'..latest.url..'>^0')
---         else
---             print('^1❌Outdated! (Version '..current.version..')^0')
---             print('^4New Version ^2('..latest.version..') ^3<'..latest.url..'>^0')
---             print('^4Changelog - ^0\r\n'..latest.body)
---         end
---     end, 'GET', json.encode(payload), {
---         ['Content-Type'] = 'application/json'
---     })
--- end
+    PerformHttpRequest(url, function(status, body)
+        if status ~= 200 or not body then return end
+        local ok, decoded = pcall(json.decode, body)
+        if not ok or not decoded or not decoded.tag_name then return end
+        local latest = (decoded.tag_name:gsub('^v', ''))
+        local c = cmpVersion(current, latest)
+        if c < 0 then
+            print('^1[ImperiumAnticheat] Desatualizado! Local '..current..' < '..latest..'^7')
+            print('^4   Atualize: '..(decoded.html_url or ('https://github.com/'..repo))..'^7')
+        elseif c == 0 then
+            print('^2[ImperiumAnticheat] Atualizado (v'..current..').^7')
+        else
+            print('^3[ImperiumAnticheat] Versão de desenvolvimento (v'..current..' > '..latest..').^7')
+        end
+    end, 'GET', '', { ['User-Agent'] = 'ImperiumAnticheat' })
+end
 
--- Versioner.checkFile = function (resourcename, repo)
---     local cleanrepo = repo:gsub("https://github.com/", "")
-
---     local current = {
---         version = GetResourceMetadata(resourcename, 'version')
---     }
---     PerformHttpRequest('https://raw.githubusercontent.com/'..cleanrepo..'/main/version', function(err, response, headers)
---         local v = response:match("<%d?%d.%d?%d.?%d?%d?>"):gsub("[<>]", "")
---         local latest = {
---             url = repo,
---             body = response,
---             version = v
---         }
---         local uptodate = false
---         local overdate = false
-
---         if current.version > latest.version then
---             overdate = true
---         elseif current.version < latest.version then
---             uptodate = false
---         else
---             uptodate = true
---         end
-
---         if uptodate then
---             print('^2✅Up to Date! (Current Version '..current.version..')^0')
---         elseif overdate then
---             print('^3⚠️Unsupported! (Version '..current.version..')^0')
---             print('^4Current Version ^2('..latest.version..') ^3<'..latest.url..'>^0')
---         else
---             print('^1❌Outdated! (Version '..current.version..')^0')
---             print('^4New Version ^2('..latest.version..') ^3<'..latest.url..'>^0')
-
---             local cl = latest.body:gsub("<"..current.version..">.*", "")
---             print('^4Changelog - ^0\r\n'..cl)
---         end
---     end, 'GET', json.encode(payload), {
---         ['Content-Type'] = 'application/json'
---     })
--- end
--- Versioner.checkRelease(GetCurrentResourceName(), 'https://github.com/AndrewR3K/bcc-anticheat')
-
--- exports('versioner',function()
---     return Versioner
--- end)
+AddEventHandler('onResourceStart', function(res)
+    if res ~= GetCurrentResourceName() then return end
+    SetTimeout(5000, Versioner.Check)
+end)
