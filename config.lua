@@ -19,7 +19,7 @@ Config.General = {
 
     -- Checagem de atualização contra o GitHub no boot (opt-in)
     checkForUpdates = true,
-    repository = 'SEU_USUARIO/imperium_anticheat'
+    repository = 'SEU_USUARIO/PsyAntiCheat-REDM'
 }
 
 -- ╔══════════════════════════════════════════════════╗
@@ -35,7 +35,7 @@ Config.Discord = {
     cacheTtlSeconds = 300,
 
     webhookAvatar = "https://cdn2.iconfinder.com/data/icons/frosted-glass/256/Danger.png",
-    webhookName = "ImperiumAnticheat",
+    webhookName = "PsyAntiCheat-REDM",
 
     -- roleId -> lista de permissões do painel admin
     roles = {
@@ -438,5 +438,5 @@ Config.Compat = {
 
 Config.Framework = {
     useAceFallback = false,
-    staffAce = 'imperiumanticheat.staff'
+    staffAce = 'psyanticheat.staff'
 }

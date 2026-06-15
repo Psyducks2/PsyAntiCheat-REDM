@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║    ImperiumAnticheat — Bridge Server (Discord)   ║
+-- ║    PsyAntiCheat-REDM — Bridge Server (Discord)   ║
 -- ╚══════════════════════════════════════════════════╝
 -- Baseado no padrão ImperiumBandos
 

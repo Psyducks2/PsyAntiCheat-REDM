@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║   ImperiumAnticheat — Compat / Auto-Detecção      ║
+-- ║   PsyAntiCheat-REDM — Compat / Auto-Detecção      ║
 -- ╚══════════════════════════════════════════════════╝
 -- Detecta recursos iniciados e os isenta de detectores propensos a FP.
 -- Alimenta Config.KickOnResourceStop.whitelist em runtime.

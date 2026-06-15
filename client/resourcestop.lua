@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║   ImperiumAnticheat — Resource Stop Detection    ║
+-- ║   PsyAntiCheat-REDM — Resource Stop Detection    ║
 -- ║   CORREÇÃO: Valida server-side se o stop foi     ║
 -- ║   legítimo (admin/console) antes de punir.       ║
 -- ╚══════════════════════════════════════════════════╝

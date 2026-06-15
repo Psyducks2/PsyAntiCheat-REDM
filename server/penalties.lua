@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║   ImperiumAnticheat — Penalties System (FIX)     ║
+-- ║   PsyAntiCheat-REDM — Penalties System (FIX)     ║
 -- ╚══════════════════════════════════════════════════╝
 -- FIX: Eventos protegidos (server-only, não mais públicos)
 -- FIX: Padronizado oxmysql

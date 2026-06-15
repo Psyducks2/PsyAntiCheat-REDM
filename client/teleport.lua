@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║     ImperiumAnticheat — Anti-Teleport            ║
+-- ║     PsyAntiCheat-REDM — Anti-Teleport            ║
 -- ╚══════════════════════════════════════════════════╝
 
 if Config.Teleport.active then

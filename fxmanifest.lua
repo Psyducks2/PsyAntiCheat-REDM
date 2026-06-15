@@ -5,7 +5,7 @@ game 'rdr3'
 lua54 'yes'
 author 'Imperium'
 description 'Anticheat plug-and-play para servidores RedM baseados em VORP'
-repository 'https://github.com/SEU_USUARIO/imperium_anticheat'
+repository 'https://github.com/SEU_USUARIO/PsyAntiCheat-REDM'
 dependencies {
     'vorp_core',
     'oxmysql'

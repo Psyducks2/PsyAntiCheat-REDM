@@ -14,6 +14,7 @@ versionamento [SemVer](https://semver.org/lang/pt-BR/).
 - `config.example.lua`, documentação (`docs/`), `LICENSE` (MIT), `SECURITY.md`.
 
 ### Alterado
+- Projeto renomeado para **PsyAntiCheat-REDM** (marca, resource id, ACE `psyanticheat.staff`).
 - Bridge tolerante a credenciais Discord vazias/placeholder.
 - Detector de resource-stop isenta recursos de framework confiáveis.
 

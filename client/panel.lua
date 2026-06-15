@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║     ImperiumAnticheat — Panel Controller (NUI)   ║
+-- ║     PsyAntiCheat-REDM — Panel Controller (NUI)   ║
 -- ╚══════════════════════════════════════════════════╝
 
 local panelOpen = false

@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║   ImperiumAnticheat — Anti-Explosion Spam        ║
+-- ║   PsyAntiCheat-REDM — Anti-Explosion Spam        ║
 -- ╚══════════════════════════════════════════════════╝
 
 if Config.ExplosionSpam.active then

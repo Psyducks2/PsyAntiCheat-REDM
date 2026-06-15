@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║     ImperiumAnticheat — AFK Server (FIX)         ║
+-- ║     PsyAntiCheat-REDM — AFK Server (FIX)         ║
 -- ╚══════════════════════════════════════════════════╝
 -- FIX: Migrado de ghmattimysql → oxmysql
 

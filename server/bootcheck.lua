@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║   ImperiumAnticheat — Boot Check / Diagnóstico    ║
+-- ║   PsyAntiCheat-REDM — Boot Check / Diagnóstico    ║
 -- ╚══════════════════════════════════════════════════╝
 -- Valida config e dependências no start. Não interrompe o boot;
 -- apenas diagnostica com mensagens claras para evitar mau uso.
@@ -47,7 +47,7 @@ function BootCheck.Run()
 
     -- Banner
     print('^5============================================================^7')
-    print(('^5  ImperiumAnticheat ^7v%s ^5— boot check^7'):format(version))
+    print(('^5  PsyAntiCheat-REDM ^7v%s ^5— boot check^7'):format(version))
     if #problems == 0 then
         print('^2  Status: OK^7')
     else

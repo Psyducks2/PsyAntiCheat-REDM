@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║    ImperiumAnticheat — Whitelist System           ║
+-- ║    PsyAntiCheat-REDM — Whitelist System           ║
 -- ╚══════════════════════════════════════════════════╝
 
 Whitelist = {}

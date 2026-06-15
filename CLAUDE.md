@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`ImperiumAnticheat` — a RedM (RDR2 multiplayer / CFX) server-side anticheat resource. Pure Lua + an NUI admin panel (HTML/CSS/JS). No build step, no package manager, no test suite. You edit `.lua`/`.html`/`.js` files and the FiveM/RedM server loads them.
+`PsyAntiCheat-REDM` — a RedM (RDR2 multiplayer / CFX) server-side anticheat resource. Pure Lua + an NUI admin panel (HTML/CSS/JS). No build step, no package manager, no test suite. You edit `.lua`/`.html`/`.js` files and the FiveM/RedM server loads them.
 
 - **Runtime:** RedM (`fx_version 'cerulean'`, `game 'rdr3'`, `lua54 'yes'`)
 - **Framework dependency:** `vorp_core` (VORP). All player identity goes through it.
@@ -19,7 +19,7 @@ There are no local commands. To test, the resource must be placed in a RedM serv
 ensure PsyAntiCheat-REDM   # or whatever the folder is named in server.cfg
 ```
 
-Iterate in-game with `restart <resourceName>` from the server console. Verify behavior via the in-game admin panel (`/acpanel` by default, see `Config.Panel.command`) and the server console logs (prefixed `^*[ImperiumAnticheat]`). DB tables (`anticheat_penalties`, bans, whitelist) are auto-created on first start via `CREATE TABLE IF NOT EXISTS`. `CLEANUP_FALSOS_POSITIVOS.sql` is a manual maintenance script to purge false-positive penalty rows.
+Iterate in-game with `restart <resourceName>` from the server console. Verify behavior via the in-game admin panel (`/acpanel` by default, see `Config.Panel.command`) and the server console logs (prefixed `^*[PsyAntiCheat-REDM]`). DB tables (`anticheat_penalties`, bans, whitelist) are auto-created on first start via `CREATE TABLE IF NOT EXISTS`. `CLEANUP_FALSOS_POSITIVOS.sql` is a manual maintenance script to purge false-positive penalty rows.
 
 ## Load order matters
 

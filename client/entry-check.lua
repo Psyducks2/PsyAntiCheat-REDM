@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║   ImperiumAnticheat — Entry Check Client         ║
+-- ║   PsyAntiCheat-REDM — Entry Check Client         ║
 -- ╚══════════════════════════════════════════════════╝
 -- A verificação visual agora é feita na tela de deferrals (server-side)
 -- Este arquivo apenas dispara o evento de carregamento pós-personagem

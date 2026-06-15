@@ -1,4 +1,4 @@
-# 🛡️ ImperiumAnticheat
+# 🛡️ PsyAntiCheat-REDM
 
 Anticheat **plug-and-play** para servidores **RedM (RDR2)** baseados na
 framework **[VORP](https://github.com/VORPCORE/vorp_core)**. Focado em
@@ -21,12 +21,12 @@ desligados, há **modo observação** para calibrar antes de punir, e
 
 ## 🚀 Instalação (plug-and-play)
 1. Baixe a [última release](../../releases/latest).
-2. Extraia a pasta como `imperium_anticheat` em `resources/`.
+2. Extraia a pasta como `PsyAntiCheat-REDM` em `resources/`.
 3. Adicione ao `server.cfg`, **após** o vorp_core e o oxmysql:
    ```cfg
    ensure vorp_core
    ensure oxmysql
-   ensure imperium_anticheat
+   ensure PsyAntiCheat-REDM
    ```
 4. Inicie o servidor. As tabelas SQL são criadas automaticamente.
 5. (Opcional) Edite `config.lua` para Discord/webhooks — veja [docs/CONFIG.md](docs/CONFIG.md).

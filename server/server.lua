@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║      ImperiumAnticheat — Server Main (FIX)       ║
+-- ║      PsyAntiCheat-REDM — Server Main (FIX)       ║
 -- ╚══════════════════════════════════════════════════╝
 -- FIX: ac:kick protegido contra abuse client-side
 -- FIX: Validação de source

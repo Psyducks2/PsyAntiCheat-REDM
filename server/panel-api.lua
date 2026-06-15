@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║    ImperiumAnticheat — Panel API (Server)        ║
+-- ║    PsyAntiCheat-REDM — Panel API (Server)        ║
 -- ╚══════════════════════════════════════════════════╝
 
 -- Comando para abrir o painel

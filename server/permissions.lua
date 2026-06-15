@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║    ImperiumAnticheat — Permissions System        ║
+-- ║    PsyAntiCheat-REDM — Permissions System        ║
 -- ╚══════════════════════════════════════════════════╝
 
 Permissions = {}

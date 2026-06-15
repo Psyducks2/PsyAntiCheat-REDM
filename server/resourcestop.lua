@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║   ImperiumAnticheat — Resource Stop Validator    ║
+-- ║   PsyAntiCheat-REDM — Resource Stop Validator    ║
 -- ║   Server-side: rastreia stops legítimos (admin)  ║
 -- ║   e só pune se o stop foi ilícito.               ║
 -- ╚══════════════════════════════════════════════════╝

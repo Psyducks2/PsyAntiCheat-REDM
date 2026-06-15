@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║     ImperiumAnticheat — Anti-Noclip              ║
+-- ║     PsyAntiCheat-REDM — Anti-Noclip              ║
 -- ╚══════════════════════════════════════════════════╝
 
 if Config.Noclip.active then

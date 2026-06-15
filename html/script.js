@@ -3,7 +3,7 @@ const isProduction = window.GetParentResourceName !== undefined;
 
 function PostMessage(action, data) {
     if (isProduction) {
-        const resourceName = GetParentResourceName() || 'ImperiumAnticheat';
+        const resourceName = GetParentResourceName() || 'PsyAntiCheat-REDM';
         fetch(`https://${resourceName}/${action}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },

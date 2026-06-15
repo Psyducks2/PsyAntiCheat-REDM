@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║   ImperiumAnticheat — Update Checker (opt-in)     ║
+-- ║   PsyAntiCheat-REDM — Update Checker (opt-in)     ║
 -- ╚══════════════════════════════════════════════════╝
 -- Compara a versão local com a última release no GitHub.
 -- Opt-in via Config.General.checkForUpdates.
@@ -37,14 +37,14 @@ function Versioner.Check()
         local latest = (decoded.tag_name:gsub('^v', ''))
         local c = cmpVersion(current, latest)
         if c < 0 then
-            print('^1[ImperiumAnticheat] Desatualizado! Local '..current..' < '..latest..'^7')
+            print('^1[PsyAntiCheat-REDM] Desatualizado! Local '..current..' < '..latest..'^7')
             print('^4   Atualize: '..(decoded.html_url or ('https://github.com/'..repo))..'^7')
         elseif c == 0 then
-            print('^2[ImperiumAnticheat] Atualizado (v'..current..').^7')
+            print('^2[PsyAntiCheat-REDM] Atualizado (v'..current..').^7')
         else
-            print('^3[ImperiumAnticheat] Versão de desenvolvimento (v'..current..' > '..latest..').^7')
+            print('^3[PsyAntiCheat-REDM] Versão de desenvolvimento (v'..current..' > '..latest..').^7')
         end
-    end, 'GET', '', { ['User-Agent'] = 'ImperiumAnticheat' })
+    end, 'GET', '', { ['User-Agent'] = 'PsyAntiCheat-REDM' })
 end
 
 AddEventHandler('onResourceStart', function(res)

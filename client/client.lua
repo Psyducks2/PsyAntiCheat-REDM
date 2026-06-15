@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║     ImperiumAnticheat — Client Entry Point       ║
+-- ║     PsyAntiCheat-REDM — Client Entry Point       ║
 -- ╚══════════════════════════════════════════════════╝
 
 VORPcore = {}

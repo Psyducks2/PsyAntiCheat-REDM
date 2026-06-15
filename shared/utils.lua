@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║        ImperiumAnticheat — Shared Utils          ║
+-- ║        PsyAntiCheat-REDM — Shared Utils          ║
 -- ╚══════════════════════════════════════════════════╝
 
 Utils = {}
@@ -110,5 +110,5 @@ function Utils.Log(msg, level)
         success = "^2"
     }
     local color = colors[level or "info"] or "^7"
-    print(color .. "[ImperiumAnticheat]^7 " .. msg)
+    print(color .. "[PsyAntiCheat-REDM]^7 " .. msg)
 end

@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║   ImperiumAnticheat — Player Status (FIX)        ║
+-- ║   PsyAntiCheat-REDM — Player Status (FIX)        ║
 -- ╚══════════════════════════════════════════════════╝
 -- FIX: Wait(1) → Wait(Config.PlayerStatus.checkInterval)
 

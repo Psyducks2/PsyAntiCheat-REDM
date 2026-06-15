@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║   ImperiumAnticheat — Entry Verification         ║
+-- ║   PsyAntiCheat-REDM — Entry Verification         ║
 -- ║   Verificação visual na tela de conexão (4s)     ║
 -- ╚══════════════════════════════════════════════════╝
 
@@ -71,7 +71,7 @@ if Config.EntryCheck and Config.EntryCheck.active then
     local function formatStep(step)
         local bar = buildProgressBar(step.pct)
         return string.format(
-            "%s  ImperiumAnticheat v2.0\n\n%s %s\n\n%s  %d%%",
+            "%s  PsyAntiCheat-REDM v2.0\n\n%s %s\n\n%s  %d%%",
             "🛡️", step.icon, step.msg, bar, step.pct
         )
     end
@@ -195,7 +195,7 @@ if Config.EntryCheck and Config.EntryCheck.active then
         if penaltyCount > 0 then
             -- Mostra resultado com aviso de penalidades
             local warnMsg = string.format(
-                "🛡️  ImperiumAnticheat v2.0\n\n" ..
+                "🛡️  PsyAntiCheat-REDM v2.0\n\n" ..
                 "⚠️ ATENÇÃO: Histórico de violações detectado!\n\n" ..
                 "📊 Violações registradas: %d\n" ..
                 "📅 Última penalidade: %s\n\n" ..

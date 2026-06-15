@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║      ImperiumAnticheat — Anti FX Spam (FIX)      ║
+-- ║      PsyAntiCheat-REDM — Anti FX Spam (FIX)      ║
 -- ╚══════════════════════════════════════════════════╝
 -- FIX: Config.fx → Config.FX (case mismatch)
 -- FIX: Usa Penalties.kick em vez de DropPlayer direto

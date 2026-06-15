@@ -1,7 +1,7 @@
 // NUI API communication layer
 const API = {
     post(event, data = {}) {
-        const resourceName = (typeof window.GetParentResourceName === 'function' ? window.GetParentResourceName() : null) || 'ImperiumAnticheat';
+        const resourceName = (typeof window.GetParentResourceName === 'function' ? window.GetParentResourceName() : null) || 'PsyAntiCheat-REDM';
         const url = `https://${resourceName}/${event}`;
         console.log('[API] POST', event, 'to', url);
         return fetch(url, {

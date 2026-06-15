@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║   ImperiumAnticheat — Heartbeat / Net Check      ║
+-- ║   PsyAntiCheat-REDM — Heartbeat / Net Check      ║
 -- ║   FIX: Chave consistente (tostring), tolerância  ║
 -- ╚══════════════════════════════════════════════════╝
 

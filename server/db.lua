@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║     ImperiumAnticheat — DB Role Monitor (FIX)    ║
+-- ║     PsyAntiCheat-REDM — DB Role Monitor (FIX)    ║
 -- ╚══════════════════════════════════════════════════╝
 -- FIX: Migrado de ghmattimysql → oxmysql
 -- FIX: return dentro do for corrigido

@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║    ImperiumAnticheat — Webhooks System           ║
+-- ║    PsyAntiCheat-REDM — Webhooks System           ║
 -- ╚══════════════════════════════════════════════════╝
 
 Webhook = {}
@@ -43,7 +43,7 @@ function Webhook.Send(eventKey, data)
     }}
 
     local payload = {
-        username = Config.Discord.webhookName or "ImperiumAnticheat",
+        username = Config.Discord.webhookName or "PsyAntiCheat-REDM",
         avatar_url = Config.Discord.webhookAvatar,
         embeds = embeds
     }
@@ -59,7 +59,7 @@ function Webhook.SendRaw(eventKey, embeds)
     if not url or url == '' then return end
 
     local payload = {
-        username = Config.Discord.webhookName or "ImperiumAnticheat",
+        username = Config.Discord.webhookName or "PsyAntiCheat-REDM",
         avatar_url = Config.Discord.webhookAvatar,
         embeds = embeds
     }

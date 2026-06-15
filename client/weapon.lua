@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║    ImperiumAnticheat — Weapon Check (FIX)        ║
+-- ║    PsyAntiCheat-REDM — Weapon Check (FIX)        ║
 -- ╚══════════════════════════════════════════════════╝
 -- FIX: Wait(1) → Wait(Config.Weapons.checkInterval)
 

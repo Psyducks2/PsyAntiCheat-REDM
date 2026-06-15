@@ -1,5 +1,5 @@
 -- ╔══════════════════════════════════════════════════╗
--- ║     ImperiumAnticheat — Bridge Client            ║
+-- ║     PsyAntiCheat-REDM — Bridge Client            ║
 -- ╚══════════════════════════════════════════════════╝
 
 Bridge = Bridge or {}

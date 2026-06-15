@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) ou superpowers:executing-plans para executar este plano wave-a-wave, task-a-task. Os passos usam checkbox (`- [ ]`) para tracking.
 
-**Goal:** Transformar o `ImperiumAnticheat` (resource RedM/VORP privado, com chaves hardcoded) em um projeto open-source MIT, plug-and-play, confiável e com baixíssimo índice de falsos positivos, pronto para publicação pública no GitHub.
+**Goal:** Transformar o `PsyAntiCheat-REDM` (resource RedM/VORP privado, com chaves hardcoded) em um projeto open-source MIT, plug-and-play, confiável e com baixíssimo índice de falsos positivos, pronto para publicação pública no GitHub.
 
 **Architecture:** Mantém a arquitetura atual (realms `shared`/`bridge`/`client`/`server`, tabelas-globais por responsabilidade, choke point único de punição em `Penalties.*`). Adiciona quatro camadas novas: (1) saneamento de segredos + validação de boot, (2) camada anti-falso-positivo unificada (whitelist + thresholds + auto-detecção de recursos VORP + modo observação global), (3) infraestrutura de versionamento/release (SemVer + CHANGELOG + auto-update checker), (4) documentação e tooling de comunidade.
 
@@ -20,13 +20,13 @@
 
 Este resource RedM **não tem runner de testes automatizado** (sem busted/luacheck instalado, sem harness in-game programável). Onde a skill `writing-plans` pede "rodar o teste e ver falhar/passar", adaptamos para **verificação manual determinística**:
 
-- **Verificação de console:** `restart imperium_anticheat` no console do servidor e conferir a linha de log exata esperada (prefixo `^*[ImperiumAnticheat]`).
+- **Verificação de console:** `restart PsyAntiCheat-REDM` no console do servidor e conferir a linha de log exata esperada (prefixo `^*[PsyAntiCheat-REDM]`).
 - **Verificação in-game:** comando/ação específica + resultado observável (notificação, painel, kick).
 - **Verificação estática:** `luacheck <arquivo>` (instalado na Wave 6) ou inspeção do arquivo.
 
 Cada task abaixo declara o método de verificação. Trate "Expected" como o critério de aceitação binário.
 
-> **Convenção de nome do resource:** o plano assume que a pasta/resource será renomeada para `imperium_anticheat` na Wave 5 (Task 5.1). Até lá, use o nome atual da pasta nos comandos `restart`/`ensure`.
+> **Convenção de nome do resource:** o plano assume que a pasta/resource será renomeada para `PsyAntiCheat-REDM` na Wave 5 (Task 5.1). Até lá, use o nome atual da pasta nos comandos `restart`/`ensure`.
 
 ---
 
@@ -87,7 +87,7 @@ Config.Discord = {
     cacheTtlSeconds = 300,
 
     webhookAvatar = "https://cdn2.iconfinder.com/data/icons/frosted-glass/256/Danger.png",
-    webhookName = "ImperiumAnticheat",
+    webhookName = "PsyAntiCheat-REDM",
 
     -- roleId -> lista de permissões do painel admin
     roles = {
@@ -312,7 +312,7 @@ Config.General = {
 
     -- Checagem de atualização contra o GitHub no boot (opt-in)
     checkForUpdates = true,
-    repository = 'SEU_USUARIO/imperium_anticheat'
+    repository = 'SEU_USUARIO/PsyAntiCheat-REDM'
 }
 ```
 
@@ -406,7 +406,7 @@ git commit -m "docs: add versioned config.example.lua template"
 
 ```lua
 -- ╔══════════════════════════════════════════════════╗
--- ║   ImperiumAnticheat — Boot Check / Diagnóstico    ║
+-- ║   PsyAntiCheat-REDM — Boot Check / Diagnóstico    ║
 -- ╚══════════════════════════════════════════════════╝
 -- Valida config e dependências no start. Não interrompe o boot;
 -- apenas diagnostica com mensagens claras para evitar mau uso.
@@ -454,7 +454,7 @@ function BootCheck.Run()
 
     -- Banner
     print('^5============================================================^7')
-    print(('^5  ImperiumAnticheat ^7v%s ^5— boot check^7'):format(version))
+    print(('^5  PsyAntiCheat-REDM ^7v%s ^5— boot check^7'):format(version))
     if #problems == 0 then
         print('^2  Status: OK^7')
     else
@@ -492,8 +492,8 @@ server_scripts {
 
 - [ ] **Step 3: Verificar banner no boot**
 
-Run (console do servidor): `restart imperium_anticheat`
-Expected: aparece o banner `ImperiumAnticheat vX.Y.Z — boot check` com `Status: OK` (ou lista de problemas), e a nota `MODO OBSERVAÇÃO ATIVO` enquanto `observationMode = true`.
+Run (console do servidor): `restart PsyAntiCheat-REDM`
+Expected: aparece o banner `PsyAntiCheat-REDM vX.Y.Z — boot check` com `Status: OK` (ou lista de problemas), e a nota `MODO OBSERVAÇÃO ATIVO` enquanto `observationMode = true`.
 
 - [ ] **Step 4: Commit**
 
@@ -595,7 +595,7 @@ git commit -m "feat(anti-fp): honor global observation mode across all penalty p
 
 ```lua
 -- ╔══════════════════════════════════════════════════╗
--- ║   ImperiumAnticheat — Compat / Auto-Detecção      ║
+-- ║   PsyAntiCheat-REDM — Compat / Auto-Detecção      ║
 -- ╚══════════════════════════════════════════════════╝
 -- Detecta recursos iniciados e os isenta de detectores propensos a FP.
 -- Alimenta Config.KickOnResourceStop.whitelist em runtime.
@@ -673,8 +673,8 @@ end)
 
 - [ ] **Step 3: Verificar log de detecção**
 
-Run (console): `restart imperium_anticheat`
-Expected: linha `[ImperiumAnticheat] Compat: N recurso(s) confiável(is) detectado(s).` com N ≥ número de recursos `vorp_*`/`ox_*` rodando.
+Run (console): `restart PsyAntiCheat-REDM`
+Expected: linha `[PsyAntiCheat-REDM] Compat: N recurso(s) confiável(is) detectado(s).` com N ≥ número de recursos `vorp_*`/`ox_*` rodando.
 
 - [ ] **Step 4: Commit**
 
@@ -796,7 +796,7 @@ function Bridge.GetDiscordPermissionMap(source)
 
 - [ ] **Step 2: Verificar fallback ACE funciona sem Discord**
 
-Setar `Config.Discord.active = false`, `Config.Framework.useAceFallback = true`, e dar `add_ace` ao staff de teste para `imperiumanticheat.staff`. No jogo: `/acpanel`.
+Setar `Config.Discord.active = false`, `Config.Framework.useAceFallback = true`, e dar `add_ace` ao staff de teste para `psyanticheat.staff`. No jogo: `/acpanel`.
 Expected: painel abre via ACE mesmo sem Discord configurado; nenhum erro de HTTP no console.
 
 - [ ] **Step 3: Commit**
@@ -828,7 +828,7 @@ end
 
 - [ ] **Step 2: Verificar que painel/identidade não erra com VORP carregando**
 
-Reiniciar `imperium_anticheat` **antes** do `vorp_core` terminar de subir (ou logo após restart geral) e abrir o painel.
+Reiniciar `PsyAntiCheat-REDM` **antes** do `vorp_core` terminar de subir (ou logo após restart geral) e abrir o painel.
 Expected: nenhum erro Lua `attempt to index nil`; no pior caso retorna identidade `Desconhecido`, sem crash.
 
 - [ ] **Step 3: Commit**
@@ -855,7 +855,7 @@ Trocar `version '2.0.0'` por `version '2.1.0'` (esta release introduz observatio
 
 ```lua
 description 'Anticheat plug-and-play para servidores RedM baseados em VORP'
-repository 'https://github.com/SEU_USUARIO/imperium_anticheat'
+repository 'https://github.com/SEU_USUARIO/PsyAntiCheat-REDM'
 ```
 
 - [ ] **Step 2: Verificar**
@@ -925,7 +925,7 @@ git commit -m "docs: add CHANGELOG following Keep a Changelog / SemVer"
 
 ```lua
 -- ╔══════════════════════════════════════════════════╗
--- ║   ImperiumAnticheat — Update Checker (opt-in)     ║
+-- ║   PsyAntiCheat-REDM — Update Checker (opt-in)     ║
 -- ╚══════════════════════════════════════════════════╝
 -- Compara a versão local com a última release no GitHub.
 -- Opt-in via Config.General.checkForUpdates.
@@ -963,14 +963,14 @@ function Versioner.Check()
         local latest = (decoded.tag_name:gsub('^v', ''))
         local c = cmpVersion(current, latest)
         if c < 0 then
-            print('^1[ImperiumAnticheat] Desatualizado! Local '..current..' < '..latest..'^7')
+            print('^1[PsyAntiCheat-REDM] Desatualizado! Local '..current..' < '..latest..'^7')
             print('^4   Atualize: '..(decoded.html_url or ('https://github.com/'..repo))..'^7')
         elseif c == 0 then
-            print('^2[ImperiumAnticheat] Atualizado (v'..current..').^7')
+            print('^2[PsyAntiCheat-REDM] Atualizado (v'..current..').^7')
         else
-            print('^3[ImperiumAnticheat] Versão de desenvolvimento (v'..current..' > '..latest..').^7')
+            print('^3[PsyAntiCheat-REDM] Versão de desenvolvimento (v'..current..' > '..latest..').^7')
         end
-    end, 'GET', '', { ['User-Agent'] = 'ImperiumAnticheat' })
+    end, 'GET', '', { ['User-Agent'] = 'PsyAntiCheat-REDM' })
 end
 
 AddEventHandler('onResourceStart', function(res)
@@ -981,7 +981,7 @@ end)
 
 - [ ] **Step 2: Verificar (com repo já publicado tem release; antes disso, só não deve crashar)**
 
-Run (console): `restart imperium_anticheat`
+Run (console): `restart PsyAntiCheat-REDM`
 Expected: nenhum erro Lua. Se `Config.General.repository` ainda for `SEU_USUARIO/...`, o checker retorna cedo silenciosamente (sem HTTP). Após publicação real (Wave 7), espera-se a linha `Atualizado (vX.Y.Z)`.
 
 - [ ] **Step 3: Commit**
@@ -1004,7 +1004,7 @@ git commit -m "feat: implement opt-in GitHub release update checker"
 
 - [ ] **Step 1: Definir nome canônico**
 
-Nome do resource: `imperium_anticheat` (snake_case, padrão FiveM/RedM). A pasta atual `PsyAntiCheat-REDM` é o repo git; o resource entregue dentro de `resources/` deve ser `imperium_anticheat`. Documentar isso no README (Task 5.2). Nenhuma referência interna usa o nome da pasta exceto comandos `ensure`/`restart` (que são do operador), então não há mudança de código aqui.
+Nome do resource: `PsyAntiCheat-REDM` (snake_case, padrão FiveM/RedM). A pasta atual `PsyAntiCheat-REDM` é o repo git; o resource entregue dentro de `resources/` deve ser `PsyAntiCheat-REDM`. Documentar isso no README (Task 5.2). Nenhuma referência interna usa o nome da pasta exceto comandos `ensure`/`restart` (que são do operador), então não há mudança de código aqui.
 
 - [ ] **Step 2: Verificar ausência de hardcode do nome antigo**
 
@@ -1015,7 +1015,7 @@ Expected: nenhuma referência funcional ao nome da pasta no código (comentário
 
 ```bash
 git add -A
-git commit -m "chore: standardize resource name to imperium_anticheat"
+git commit -m "chore: standardize resource name to PsyAntiCheat-REDM"
 ```
 
 ### Task 5.2: Criar `README.md`
@@ -1026,7 +1026,7 @@ git commit -m "chore: standardize resource name to imperium_anticheat"
 - [ ] **Step 1: Criar `README.md`**
 
 ```markdown
-# 🛡️ ImperiumAnticheat
+# 🛡️ PsyAntiCheat-REDM
 
 Anticheat **plug-and-play** para servidores **RedM (RDR2)** baseados na
 framework **[VORP](https://github.com/VORPCORE/vorp_core)**. Focado em
@@ -1049,12 +1049,12 @@ desligados, há **modo observação** para calibrar antes de punir, e
 
 ## 🚀 Instalação (plug-and-play)
 1. Baixe a [última release](../../releases/latest).
-2. Extraia a pasta como `imperium_anticheat` em `resources/`.
+2. Extraia a pasta como `PsyAntiCheat-REDM` em `resources/`.
 3. Adicione ao `server.cfg`, **após** o vorp_core e o oxmysql:
    ```cfg
    ensure vorp_core
    ensure oxmysql
-   ensure imperium_anticheat
+   ensure PsyAntiCheat-REDM
    ```
 4. Inicie o servidor. As tabelas SQL são criadas automaticamente.
 5. (Opcional) Edite `config.lua` para Discord/webhooks — veja [docs/CONFIG.md](docs/CONFIG.md).
@@ -1115,14 +1115,14 @@ criadas automaticamente no primeiro start via `CREATE TABLE IF NOT EXISTS`.
 ```cfg
 ensure vorp_core
 ensure oxmysql
-ensure imperium_anticheat
+ensure PsyAntiCheat-REDM
 ```
 
 ## 4. Primeiro boot
 Confira o banner no console:
 ```
 ============================================================
-  ImperiumAnticheat v2.1.0 — boot check
+  PsyAntiCheat-REDM v2.1.0 — boot check
   Status: OK
    • MODO OBSERVAÇÃO ATIVO — detectores registram mas NÃO punem.
 ============================================================
@@ -1131,7 +1131,7 @@ Se aparecer `Dependência ausente`, ajuste a ordem no `server.cfg`.
 
 ## 5. Permissões de admin (painel)
 - **Sem Discord:** em `config.lua` defina `Config.Framework.useAceFallback = true`
-  e no `server.cfg`: `add_ace group.admin imperiumanticheat.staff allow`.
+  e no `server.cfg`: `add_ace group.admin psyanticheat.staff allow`.
 - **Com Discord:** preencha `guildId`/`botToken`, defina `active = true` e
   mapeie cargos em `Config.Discord.roles`.
 
@@ -1554,7 +1554,7 @@ Expected: se aparecerem os tokens antigos no histórico, o repositório precisa 
 # Cria um histórico limpo a partir do estado atual já saneado
 git checkout --orphan public-main
 git add -A
-git commit -m "chore: initial public release of ImperiumAnticheat"
+git commit -m "chore: initial public release of PsyAntiCheat-REDM"
 ```
 
 Decisão (mantenedor): `[ ]` squash órfão (recomendado, simples) **ou** `[ ]` `git filter-repo` para preservar histórico sem segredos. Marque a opção escolhida.
@@ -1572,7 +1572,7 @@ Expected: ambos listados (ignorados).
 - [ ] **Step 1: Criar repo remoto público** (mantenedor autenticado no `gh`)
 
 ```bash
-gh repo create imperium_anticheat --public --source=. --remote=origin \
+gh repo create PsyAntiCheat-REDM --public --source=. --remote=origin \
   --description "Anticheat plug-and-play para RedM/VORP, focado em zero falso positivo"
 ```
 
@@ -1607,7 +1607,7 @@ Expected: `version '2.1.0'` e a entrada `## [2.1.0]` presentes.
 - [ ] **Step 2: Criar tag e release**
 
 ```bash
-git tag -a v2.1.0 -m "ImperiumAnticheat v2.1.0"
+git tag -a v2.1.0 -m "PsyAntiCheat-REDM v2.1.0"
 git push origin v2.1.0
 gh release create v2.1.0 --title "v2.1.0" \
   --notes-file <(sed -n '/## \[2.1.0\]/,/## \[2.0.0\]/p' CHANGELOG.md)
@@ -1617,8 +1617,8 @@ Expected: release `v2.1.0` publicada com as notas do CHANGELOG.
 
 - [ ] **Step 3: Verificar update checker em produção**
 
-Run (servidor de teste com a release instalada): `restart imperium_anticheat`
-Expected: console mostra `[ImperiumAnticheat] Atualizado (v2.1.0).` (confirma o `Versioner` da Wave 4 contra a release real).
+Run (servidor de teste com a release instalada): `restart PsyAntiCheat-REDM`
+Expected: console mostra `[PsyAntiCheat-REDM] Atualizado (v2.1.0).` (confirma o `Versioner` da Wave 4 contra a release real).
 
 ### Task 7.4: Base de comunidade
 
