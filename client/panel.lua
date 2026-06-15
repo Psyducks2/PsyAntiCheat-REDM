@@ -4,6 +4,16 @@
 
 local panelOpen = false
 
+-- ══════════════════════════════════════════════════
+-- REGRA 5 (NUI): onResourceStop — libera o foco/cursor se o resource
+-- for parado/reiniciado com o painel aberto. Sem isto, o mouse fica
+-- preso na tela até reiniciar o RedM inteiro.
+-- ══════════════════════════════════════════════════
+AddEventHandler('onResourceStop', function(resourceName)
+    if GetCurrentResourceName() ~= resourceName then return end
+    SetNuiFocus(false, false)
+end)
+
 RegisterNetEvent('ac:openPanel')
 AddEventHandler('ac:openPanel', function(data)
     panelOpen = true

@@ -68,7 +68,7 @@ function renderBans(bans) {
                 <td style="font-size:11px">${expires}</td>
                 <td><span class="badge ${statusClass}">${statusText}</span></td>
                 <td>
-                    ${isActive ? `<button class="btn btn-sm" onclick="promptUnban(${b.id})">Revogar</button>` : '-'}
+                    ${isActive ? `<button class="btn btn-sm" data-action="unban" data-id="${b.id}">Revogar</button>` : '-'}
                 </td>
             </tr>`;
     }
@@ -124,7 +124,7 @@ function renderWhitelist(rows) {
                 <td style="font-size:11px">${date}</td>
                 <td style="font-size:11px">${expires}</td>
                 <td>
-                    <button class="btn btn-sm" style="color:var(--accent)" onclick="removeWl('${escapeHtml(w.identifier)}', '${w.module}')">Remover</button>
+                    <button class="btn btn-sm" style="color:var(--accent)" data-action="remove-wl" data-identifier="${escapeHtml(w.identifier)}" data-module="${escapeHtml(w.module)}">Remover</button>
                 </td>
             </tr>`;
     }

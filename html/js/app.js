@@ -93,12 +93,34 @@ function showToast(message, type) {
 }
 
 // Utilities
+// Escapa para uso seguro tanto em conteúdo HTML quanto em atributos
+// (inclui aspas simples/duplas — nomes de Steam podem conter ' ou ").
 function escapeHtml(str) {
-    if (!str) return '';
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
+    if (str === null || str === undefined) return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }
+
+// Delegação de cliques para botões de tabelas renderizadas dinamicamente.
+// Evita inline onclick com dados do jogador (que quebraria/injetaria via aspas).
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const action = btn.dataset.action;
+    if (action === 'kick') {
+        promptKick(parseInt(btn.dataset.id), btn.dataset.name);
+    } else if (action === 'ban') {
+        promptBan(parseInt(btn.dataset.id), btn.dataset.name);
+    } else if (action === 'unban') {
+        promptUnban(parseInt(btn.dataset.id));
+    } else if (action === 'remove-wl') {
+        removeWl(btn.dataset.identifier, btn.dataset.module);
+    }
+});
 
 // ESC key to close
 document.addEventListener('keydown', (e) => {

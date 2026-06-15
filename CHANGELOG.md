@@ -18,6 +18,11 @@ versionamento [SemVer](https://semver.org/lang/pt-BR/).
 - Bridge tolerante a credenciais Discord vazias/placeholder.
 - Detector de resource-stop isenta recursos de framework confiáveis.
 
+### Corrigido (NUI)
+- `client/panel.lua`: adicionado `onResourceStop` que libera o foco/cursor — evita mouse preso ao reiniciar o resource com o painel aberto (Regra 5 NUI RedM).
+- CSS: adicionado `.hidden` genérico — o formulário "Adicionar whitelist" não era ocultado (ficava sempre visível).
+- JS: `escapeHtml` passa a escapar aspas e os botões de ação (kick/ban/unban/remover-whitelist) usam delegação por `data-*` — nomes de Steam com `'`/`"` não quebram mais os handlers nem permitem injeção.
+
 ### Segurança
 - Removidos token/guild/webhooks reais hardcoded do `config.lua`.
 

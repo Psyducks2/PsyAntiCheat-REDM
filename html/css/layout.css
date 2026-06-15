@@ -22,6 +22,10 @@ body {
 
 #app.hidden { display: none; }
 
+/* Utilitário genérico — esconde qualquer elemento com a classe .hidden
+   (form de whitelist, etc.). Sem isto, .form-card.hidden não some. */
+.hidden { display: none !important; }
+
 /* Backdrop escuro — só aparece quando o painel abre */
 .backdrop {
     position: fixed;

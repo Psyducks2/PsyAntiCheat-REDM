@@ -19,8 +19,8 @@ function renderPlayers(players) {
                 <td style="font-size:11px;color:var(--text-muted)">${p.steam || 'N/A'}</td>
                 <td>${p.ping || '-'}ms</td>
                 <td>
-                    <button class="btn btn-sm" onclick="promptKick(${p.id}, '${escapeHtml(p.name)}')">Kick</button>
-                    <button class="btn btn-sm" style="color:var(--accent)" onclick="promptBan(${p.id}, '${escapeHtml(p.name)}')">Ban</button>
+                    <button class="btn btn-sm" data-action="kick" data-id="${p.id}" data-name="${escapeHtml(p.name)}">Kick</button>
+                    <button class="btn btn-sm" style="color:var(--accent)" data-action="ban" data-id="${p.id}" data-name="${escapeHtml(p.name)}">Ban</button>
                 </td>
             </tr>`;
     }
