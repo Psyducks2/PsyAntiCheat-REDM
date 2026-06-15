@@ -69,4 +69,8 @@ When touching NUI, the `redm-nui-skill` skill is available and should be used (i
 
 ## Security note
 
-`config.lua` currently contains a **live Discord `botToken` and `guildId` committed in plaintext** (`Config.Discord.botToken`). Treat it as compromised: do not echo it, and if asked to share/commit config, rotate and externalize the token rather than propagating it.
+Secrets (`botToken`, `guildId`, webhooks) are **placeholders** in `config.lua`
+(`SEU_*`) and must be filled locally only — never committed. `server/bootcheck.lua`
+warns at boot if `Config.Discord.active` is true while creds remain placeholders.
+The legacy token that was once committed has been rotated/invalidated (see
+`SECURITY.md`). When adding config, keep `config.example.lua` in sync.
