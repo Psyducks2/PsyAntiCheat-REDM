@@ -236,14 +236,15 @@ function Penalties.punish(src, reason, violationType)
             if Bans then
                 Bans.TempBan(src, reason, duration or 86400, "SYSTEM")
             else
-                Penalties.kick(src, reason, violationType, "critical")
+                -- Fallback sem módulo Bans: derruba sem re-registrar (já registrado acima)
+                DropPlayer(src, (Config.Discord.lang.kick or "Expulso por: ") .. reason)
             end
         elseif action == "permban" then
             registerPenalty(src, reason, violationType, "critical", "permban")
             if Bans then
                 Bans.PermBan(src, reason, "SYSTEM")
             else
-                Penalties.kick(src, reason, violationType, "critical")
+                DropPlayer(src, (Config.Discord.lang.kick or "Expulso por: ") .. reason)
             end
         end
     end)

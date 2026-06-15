@@ -41,7 +41,7 @@ function BootCheck.Run()
     end
 
     -- 3) Modo observação
-    if Config.General.observationMode then
+    if Config.General and Config.General.observationMode then
         notes[#notes + 1] = "MODO OBSERVAÇÃO ATIVO — detectores registram mas NÃO punem."
     end
 
